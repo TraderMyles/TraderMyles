@@ -10,15 +10,15 @@ I work in finance and use code to remove manual reporting bottlenecks. Rather th
 ![SQL](https://img.shields.io/badge/SQL-2F4858?style=flat-square)
 ![Power BI & DAX](https://img.shields.io/badge/Power_BI_%26_DAX-2F4858?style=flat-square)
 
-<!-- TODO: Uncomment and add your links when ready
-[Email](mailto:<your-email>) · [LinkedIn](<your-linkedin-url>) · [Portfolio](<your-portfolio-url>)
+[Portfolio](https://tradermyles.github.io)
+<!-- TODO: Add your Email and LinkedIn links when ready:
+· [Email](mailto:<your-email>) · [LinkedIn](<your-linkedin-url>)
 -->
 
 ---
 
 ## Featured Project: Automated Ledger & Income Statement Dashboard
 
-<!-- TODO: Export your Power BI Income Statement dashboard to assets/income-statement-dashboard.png -->
 ![Income Statement Dashboard](./assets/income-statement-dashboard.png)
 
 ```text
