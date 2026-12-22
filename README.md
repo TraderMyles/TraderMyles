@@ -22,13 +22,14 @@ I work in finance and use code to remove manual reporting bottlenecks. Rather th
 ![Income Statement Dashboard](./assets/income-statement-dashboard.png)
 
 ```text
-Ledger / Source Data → Go Backend & Database → Structured Reporting → Power BI Executive Dashboard
+Ledger / Source Data → Custom Go Ledger DB (WAL + Snapshots) → Flat JSON / CSV HTTP API → Power BI Executive Dashboard
 ```
 
 - **Financial problem solved:** Turns raw ledger entries into a reconciled, drill-down Income Statement with period filtering, removing manual spreadsheet consolidation from month-end reporting.
-- **How it is built:** Separates ingestion, account mapping, and executive presentation so numbers remain auditable from source entry through to summary P&L lines.
-- **Tools used:** `Go`, `SQL`, `Power BI`, `DAX`
-- **Repository:** *Link coming soon* <!-- TODO: Replace with [repo-name](https://github.com/TraderMyles/your-repo) -->
+- **Accounting & storage design:** Append-only ledger engine written from scratch in Go (zero external dependencies) with whole-number `int64` GBP storage, sign normalization (positive revenue, negative expense, compensating reversals instead of overwrites or deletes), CRC32 Write-Ahead Log crash recovery, and atomic snapshot compaction.
+- **BI integration:** Serves flat JSON (`GET /v1/transactions`) and CSV (`GET /v1/transactions.csv`) endpoints directly into Power BI and Excel via parameterized Power Query scripts.
+- **Tools used:** `Go`, `Power Query (M)`, `Power BI`, `DAX`
+- **Repository:** [TraderMyles/go-build-database](https://github.com/TraderMyles/go-build-database)
 
 ---
 
@@ -47,7 +48,7 @@ Ledger / Source Data → Go Backend & Database → Structured Reporting → Powe
 
 | Project | Financial Focus | Tools Used | Link |
 | :--- | :--- | :--- | :--- |
-| **Automated Ledger & Income Statement** <!-- TODO: add upcoming project --> | End-to-end ledger ingestion, structured reporting, and reconciled P&L dashboard | Go, SQL, Power BI, DAX | *Coming soon* <!-- TODO: add repo URL --> |
+| **go-build-database** | Append-only GBP accounting ledger (CRC32 WAL recovery, reversal entries) feeding a Power BI Income Statement dashboard | Go, Power Query, Power BI, DAX | [Repo](https://github.com/TraderMyles/go-build-database) |
 | **Variance-Analysis-GPT** | Automated budget-vs-actual variance breakdown and narrative commentary | Python, GPT | [Repo](https://github.com/TraderMyles/Variance-Analysis-GPT) |
 | **Portfolio_Analysis** | Portfolio performance tracking, allocation review, and return analysis | Python | [Repo](https://github.com/TraderMyles/Portfolio_Analysis) |
 | **Company_Financial_Analysis** | Financial statement analysis, key ratios, and company fundamentals | Python | [Repo](https://github.com/TraderMyles/Company_Financial_Analysis) |
